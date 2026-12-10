@@ -24,7 +24,7 @@ export default function SiteFooter() {
           <div>
             <div className="display text-xl font-bold tracking-[-.04em] text-white">MCA<span className="text-amber">REVIVE</span></div>
             <p className="mt-3 max-w-sm text-sm leading-6">Business-focused support for owners evaluating options around merchant cash advance obligations.</p>
-            <div className="mt-5 space-y-1 text-sm">
+            <div className="mt-5 space-y-1 text-sm"><p>80 River Street, Hoboken, NJ</p><nav aria-label="Explore services" className="mt-4 grid gap-2"><a href="/#solutions">MCA solutions</a><a href="/#how">Review process</a><a href="/#results">Business scenarios</a><a href="/#resources">Resource center</a><a href="/#faq">Frequently asked questions</a><a href="/#apply">Request a case review</a></nav>
               {hasPhone && <div><a href={`tel:${PHONE_TEL}`} className="hover:text-white">{PHONE_DISPLAY}</a></div>}
               {CONTACT_EMAIL && <div><a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-white">{CONTACT_EMAIL}</a></div>}
             </div>
