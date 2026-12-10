@@ -85,14 +85,14 @@ export default function SavingsCalculator({ onGetStarted }: { onGetStarted: () =
             </div>
 
             <div className="mt-6 rounded-2xl border border-amber/30 bg-amber/10 p-5 text-sm leading-6 text-ink/65">
-              A case review can look at the actual agreements, payment structure, creditor positions, and business cash flow. Any change still depends on the facts of the case and creditor agreement.
+              Based on your entries, approximately {formatPct(metrics.revenueBurden)} of monthly revenue goes to MCA payments, leaving {formatUSD(metrics.remainingBeforeExpenses)} before payroll, rent and other expenses. {metrics.remainingBeforeExpenses < 0 ? "Your entered withdrawals exceed your monthly revenue." : "A review can help you compare the remaining revenue with your operating costs."} Annualized outflow assumes the current weekly payment continues for 52 weeks; it is not a forecast. Any changes depend on agreements and creditor participation.
             </div>
 
             <button
               onClick={onGetStarted}
               className="mt-6 min-h-12 w-full rounded-full bg-ink px-6 text-sm font-bold text-white transition hover:bg-ink-2 sm:w-auto"
             >
-              Review my situation
+              Request my free case review
             </button>
           </div>
         </div>
@@ -124,6 +124,7 @@ function RangeControl({
       </div>
       <input
         type="range"
+        aria-label={label}
         min={min}
         max={max}
         step={step}
