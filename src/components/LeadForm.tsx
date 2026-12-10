@@ -156,7 +156,7 @@ export default function LeadForm({
           Your information has been received. A team member will review it and reach out at <strong className="text-ink">{formatPhone(form.phone)}</strong>.
         </p>
         <div className="mx-auto mt-8 grid max-w-3xl gap-3 text-left sm:grid-cols-3">
-          {["We review the information you shared.", "A team member contacts you by phone.", "You discuss the situation and possible next steps."].map((item, index) => (
+          {["We review the information you shared.", "A team member contacts you by phone.", "You discuss your payment obligations, operating priorities and available options."].map((item, index) => (
             <div key={item} className="success-step">
               <span>{index + 1}</span>
               <p>{item}</p>
@@ -225,7 +225,7 @@ export default function LeadForm({
           <div className="space-y-5">
             <div>
               <p className="display text-xl font-semibold text-ink">Review your request</p>
-              <p className="mt-1 text-sm leading-6 text-ink/52">Only your name and phone number are required.</p>
+              <p className="mt-1 text-sm leading-6 text-ink/52">Only your name and phone number are required.</p><p className="mt-3 text-sm leading-6 text-ink/70">{form.numberOfMcas && form.numberOfMcas !== "1" ? "We can review your active advances together to understand the combined payment burden." : "We can review your payment schedule and agreements to identify questions and possible next steps."} Your review is free and does not commit you to a program.</p>
             </div>
 
             <div className="review-grid">
