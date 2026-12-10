@@ -39,7 +39,7 @@ const OPTIONAL_STEPS = new Set<Step>(["businessName", "numberOfMcas", "balanceRa
 
 const GREETING: Message = {
   role: "assistant",
-  content: "Hi. I can collect a few details for a confidential business-debt review. What best describes what is happening right now?",
+  content: "Welcome to MCA Revive. Let's understand how your MCA obligations are affecting your business. What best describes your situation?",
 };
 
 const EMPTY_DRAFT: LeadDraft = {
@@ -108,7 +108,7 @@ const NEXT: Record<Exclude<Step, "done" | "declined">, Step> = {
 
 function promptFor(step: Step, draft: LeadDraft): string {
   switch (step) {
-    case "firstName": return "What name should we use for your review?";
+    case "firstName": return `${draft.intakeContext === "Multiple MCA positions" ? "A combined review can help clarify the burden of several advances." : draft.intakeContext === "Legal notice or lawsuit" ? "Keep your documents together and contact qualified counsel promptly about any legal deadline." : "A review can help clarify your payment obligations and possible next steps."} If you would like a private review, what name should our team use?`;
     case "phone": return `Thanks${draft.firstName ? `, ${draft.firstName}` : ""}. What phone number should our team use to reach you?`;
     case "businessName": return "Business name? This is optional, so you can skip it.";
     case "numberOfMcas": return "How many active MCA positions do you currently have? You can skip this if you are not sure.";
